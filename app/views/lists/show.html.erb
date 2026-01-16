@@ -1,10 +1,14 @@
-<p style="color: green"><%= notice %></p>
+<%= turbo_stream_from @list %>
 
-<%= render @list %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1><%= @list.name %></h1>
+  <%= link_to "Back to lists", lists_path, class: "btn btn-outline-secondary btn-sm" %>
+</div>
 
-<div>
-  <%= link_to "Edit this list", edit_list_path(@list) %> |
-  <%= link_to "Back to lists", lists_path %>
+<%= render "items/form", list: @list, item: @item %>
 
-  <%= button_to "Destroy this list", @list, method: :delete %>
+<div id="items" class="list-group">
+  <% @list.items.each do |item| %>
+    <%= render "items/item", item: item %>
+  <% end %>
 </div>

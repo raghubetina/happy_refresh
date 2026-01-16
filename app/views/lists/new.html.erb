@@ -1,11 +1,6 @@
-<% content_for :title, "New list" %>
-
-<h1>New list</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>New List</h1>
+  <%= link_to "Back", lists_path, class: "btn btn-outline-secondary btn-sm" %>
+</div>
 
 <%= render "form", list: @list %>
-
-<br>
-
-<div>
-  <%= link_to "Back to lists", lists_path %>
-</div>

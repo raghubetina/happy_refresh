@@ -6,8 +6,8 @@ class ListsController < ApplicationController
     @lists = List.all
   end
 
-  # GET /lists/1 or /lists/1.json
   def show
+    @item = @list.items.build
   end
 
   # GET /lists/new

@@ -1,0 +1,19 @@
+<div class="list-group-item d-flex justify-content-between align-items-center"
+     style="view-transition-name: item-<%= item.id %>">
+  <span class="<%= 'text-decoration-line-through text-muted' if item.completed? %>">
+    <%= item.title %>
+  </span>
+  <div class="btn-group btn-group-sm">
+    <%= button_to list_item_path(item.list, item),
+                  method: :patch,
+                  params: { item: { completed: !item.completed? } },
+                  class: "btn btn-outline-secondary" do %>
+      <%= item.completed? ? "Undo" : "Done" %>
+    <% end %>
+    <%= button_to list_item_path(item.list, item),
+                  method: :delete,
+                  class: "btn btn-outline-danger" do %>
+      Delete
+    <% end %>
+  </div>
+</div>
