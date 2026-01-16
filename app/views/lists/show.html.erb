@@ -8,7 +8,7 @@
 <%= render "items/form", list: @list, item: @item %>
 
 <div id="items" class="list-group">
-  <% @list.items.reject(&:new_record?).each do |item| %>
+  <% @list.items.order(created_at: :desc).each do |item| %>
     <%= render "items/item", item: item %>
   <% end %>
 </div>
